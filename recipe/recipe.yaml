@@ -6,7 +6,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://github.com/bitnami-labs/sealed-secrets/archive/refs/tags/v${{ version }}.tar.gz
+  url: https://github.com/bitnami/sealed-secrets/archive/refs/tags/v${{ version }}.tar.gz
   sha256: bed6baabc691745a851a89b58e9c3cbeb1981e3ca32d596826143590e9862caa
   target_directory: src
 
@@ -34,13 +34,13 @@ tests:
       strict: true
 
 about:
-  homepage: https://sealed-secrets.netlify.app/
+  homepage: https://github.com/bitnami/sealed-secrets
   summary: Kubernetes controller and tool for one-way encrypted Secrets
   license: Apache-2.0
   license_file:
     - src/LICENSE
     - library_licenses/
-  repository: https://github.com/bitnami-labs/sealed-secrets
+  repository: https://github.com/bitnami/sealed-secrets
 
 extra:
   recipe-maintainers:
