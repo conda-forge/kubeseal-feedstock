@@ -3,13 +3,13 @@ About kubeseal-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/kubeseal-feedstock/blob/main/LICENSE.txt)
 
-Home: https://sealed-secrets.netlify.app/
+Home: https://github.com/bitnami/sealed-secrets
 
 Package license: Apache-2.0
 
 Summary: Kubernetes controller and tool for one-way encrypted Secrets
 
-Development: https://github.com/bitnami-labs/sealed-secrets
+Development: https://github.com/bitnami/sealed-secrets
 
 Current build status
 ====================
@@ -29,7 +29,7 @@ Current build status
     <td>
       <details>
         <summary>
-          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=None&branchName=main">
+          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=23286&branchName=main">
             <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/kubeseal-feedstock?branchName=main">
           </a>
         </summary>
@@ -38,7 +38,7 @@ Current build status
           <tbody><tr>
               <td>osx_64</td>
               <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=None&branchName=main">
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=23286&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/kubeseal-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
                 </a>
               </td>
