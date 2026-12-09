@@ -1,0 +1,48 @@
+context:
+  version: "0.41.2"
+
+package:
+  name: kubeseal
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bitnami/sealed-secrets/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: bed6baabc691745a851a89b58e9c3cbeb1981e3ca32d596826143590e9862caa
+  target_directory: src
+
+build:
+  number: 0
+  script:
+    - cd src
+    - go-licenses save ./cmd/kubeseal --save_path ../library_licenses
+    - if: unix
+      then: go build -v -o $PREFIX/bin/kubeseal -ldflags="-s -w -X main.VERSION=${{ version }}" ./cmd/kubeseal
+      else: go build -v -o %LIBRARY_BIN%\kubeseal.exe -ldflags="-s -X main.VERSION=${{ version }}" ./cmd/kubeseal
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - kubeseal --help
+      - kubeseal --version
+  - package_contents:
+      bin:
+        - kubeseal
+      strict: true
+
+about:
+  homepage: https://github.com/bitnami/sealed-secrets
+  summary: Kubernetes controller and tool for one-way encrypted Secrets
+  license: Apache-2.0
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  repository: https://github.com/bitnami/sealed-secrets
+
+extra:
+  recipe-maintainers:
+    - "0xbe7a"
+    - ytausch
